@@ -49,6 +49,7 @@ export type Persona = z.infer<typeof PersonaSchema>;
 
 export const SendMessagePayloadSchema = z.object({
   message: z.string(),
+  gatherProfile: z.string().optional(),
 });
 
 export type SendMessagePayload = z.infer<typeof SendMessagePayloadSchema>;

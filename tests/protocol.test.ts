@@ -289,5 +289,23 @@ describe("Protocol Validation", () => {
       const result = ExternalAgentResponseSchema.parse(validResponse);
       expect(result.command.type).toBe("send_message");
     });
+
+    test("should keep the gather profile of a send_message response", () => {
+      const responseWithGatherProfile = {
+        command: {
+          type: "send_message",
+          payload: {
+            message: "Proszę podać datę urodzenia.",
+            gatherProfile: "voice_specialist",
+          },
+        },
+      };
+
+      const result = ExternalAgentResponseSchema.parse(responseWithGatherProfile);
+      expect(result.command.payload).toEqual({
+        message: "Proszę podać datę urodzenia.",
+        gatherProfile: "voice_specialist",
+      });
+    });
   });
 });

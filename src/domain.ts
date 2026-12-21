@@ -8,10 +8,18 @@
 
 import type { HttpOptions } from "@google/genai";
 
+/** The voice gather profile served on every Zowie voice call: a more accurate, slightly slower recognizer. */
+export const VOICE_SPECIALIST = "voice_specialist";
+
 // Agent response types (internal)
 export interface ContinueConversationResponse {
   type: "continue";
   message: string;
+  /**
+   * On voice, the ASR profile that recognizes the user's reply to this message, e.g. {@link VOICE_SPECIALIST}.
+   * Covers this one reply only. Other channels ignore it.
+   */
+  gatherProfile?: string;
 }
 
 export interface TransferToBlockResponse {

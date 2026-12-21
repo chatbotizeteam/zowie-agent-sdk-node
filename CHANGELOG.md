@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`gatherProfile` on continue responses** - `ContinueConversationResponse` takes an optional
+  `gatherProfile: string`, sent as `command.payload.gatherProfile` of `send_message`
+  - On voice, Zowie recognizes the caller's reply to that message with the named ASR profile;
+    other channels ignore it
+  - New `VOICE_SPECIALIST` constant (`"voice_specialist"`), the profile available on every voice call
+  - Non-breaking: without `gatherProfile` the response is unchanged
+
 - **`cancelled` message flag** - `Message` now supports an optional `cancelled: boolean`
   field for chatbot messages whose response was cancelled
   - New `includeCancelledMessagesByDefault` agent option (default `false`) controls whether

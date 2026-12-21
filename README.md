@@ -614,6 +614,20 @@ return {
 };
 ```
 
+On voice, set `gatherProfile` when the message asks the caller to confirm something or to dictate data (a date, an amount, a name).
+The caller's reply is then recognized with that ASR profile. `VOICE_SPECIALIST` is the one available on every Zowie voice call.
+It covers this one reply only, so every such question, a repeated one too, needs it. Other channels ignore it.
+
+```typescript
+import { VOICE_SPECIALIST } from "@zowieteam/zowie-agent-sdk";
+
+return {
+  type: "continue",
+  message: "Czy rozmawiam z Panem Janem Kowalskim?",
+  gatherProfile: VOICE_SPECIALIST,
+};
+```
+
 #### Transfer to Block Response
 
 Transfer the conversation to another process block.

@@ -3,7 +3,7 @@ import request from "supertest";
 import type { AgentOptions } from "../src/agent";
 import { Agent } from "../src/agent";
 import type { Context } from "../src/context";
-import type { AgentResponse } from "../src/domain";
+import { type AgentResponse, VOICE_SPECIALIST } from "../src/domain";
 
 class TestAgent extends Agent {
   private responseToReturn: AgentResponse = { type: "continue", message: "Test response" };
@@ -256,6 +256,33 @@ describe("Agent Lifecycle", () => {
           message: "Continue response",
         },
       });
+    });
+
+    it("should pass the gather profile of a continue response to send_message", async () => {
+      agent.setResponse({
+        type: "continue",
+        message: "Czy rozmawiam z Janem Kowalskim?",
+        gatherProfile: VOICE_SPECIALIST,
+      });
+
+      const response = await request(agent.app).post("/").send(validRequest);
+
+      expect(response.status).toBe(200);
+      expect(response.body.command).toEqual({
+        type: "send_message",
+        payload: {
+          message: "Czy rozmawiam z Janem Kowalskim?",
+          gatherProfile: "voice_specialist",
+        },
+      });
+    });
+
+    it("should leave the gather profile out of send_message when the agent sets none", async () => {
+      agent.setResponse({ type: "continue", message: "Continue response" });
+
+      const response = await request(agent.app).post("/").send(validRequest);
+
+      expect(Object.keys(response.body.command.payload)).toEqual(["message"]);
     });
 
     it("should handle transfer to block response", async () => {
