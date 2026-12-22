@@ -261,6 +261,7 @@ export abstract class Agent {
               payload: {
                 message: result.message,
                 ...(result.gatherProfile !== undefined && { gatherProfile: result.gatherProfile }),
+                ...(result.gather !== undefined && { gather: result.gather }),
               },
             }
           : {

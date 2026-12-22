@@ -277,7 +277,23 @@ describe("Agent Lifecycle", () => {
       });
     });
 
-    it("should leave the gather profile out of send_message when the agent sets none", async () => {
+    it("should pass the request of a continue response for a gather turn to send_message", async () => {
+      agent.setResponse({
+        type: "continue",
+        message: "Proszę podać datę urodzenia.",
+        gather: true,
+      });
+
+      const response = await request(agent.app).post("/").send(validRequest);
+
+      expect(response.status).toBe(200);
+      expect(response.body.command).toEqual({
+        type: "send_message",
+        payload: { message: "Proszę podać datę urodzenia.", gather: true },
+      });
+    });
+
+    it("should leave the gather profile and gather turn request out of send_message when the agent sets none", async () => {
       agent.setResponse({ type: "continue", message: "Continue response" });
 
       const response = await request(agent.app).post("/").send(validRequest);

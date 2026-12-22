@@ -307,5 +307,20 @@ describe("Protocol Validation", () => {
         gatherProfile: "voice_specialist",
       });
     });
+
+    test("should keep the gather turn request of a send_message response", () => {
+      const responseWithGather = {
+        command: {
+          type: "send_message",
+          payload: { message: "Proszę podać datę urodzenia.", gather: true },
+        },
+      };
+
+      const result = ExternalAgentResponseSchema.parse(responseWithGather);
+      expect(result.command.payload).toEqual({
+        message: "Proszę podać datę urodzenia.",
+        gather: true,
+      });
+    });
   });
 });

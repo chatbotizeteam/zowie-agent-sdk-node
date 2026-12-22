@@ -16,10 +16,15 @@ export interface ContinueConversationResponse {
   type: "continue";
   message: string;
   /**
-   * On voice, the ASR profile that recognizes the user's reply to this message, e.g. {@link VOICE_SPECIALIST}.
-   * Covers this one reply only. Other channels ignore it.
+   * On voice, makes the user's reply to this message a data-gathering turn recognized with this ASR profile,
+   * e.g. {@link VOICE_SPECIALIST}. Covers this one reply only. Other channels ignore it.
    */
   gatherProfile?: string;
+  /**
+   * On voice, makes the user's reply to this message a data-gathering turn on the base ASR, as in a Data Gatherer block.
+   * Not needed with `gatherProfile`. Covers this one reply only. Other channels ignore it.
+   */
+  gather?: boolean;
 }
 
 export interface TransferToBlockResponse {
