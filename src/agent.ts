@@ -256,7 +256,14 @@ export abstract class Agent {
     const response: ExternalAgentResponse = {
       command:
         result.type === "continue"
-          ? { type: "send_message", payload: { message: result.message } }
+          ? {
+              type: "send_message",
+              payload: {
+                message: result.message,
+                ...(result.gatherProfile !== undefined && { gatherProfile: result.gatherProfile }),
+                ...(result.gather !== undefined && { gather: result.gather }),
+              },
+            }
           : {
               type: "go_to_next_block",
               payload: { nextBlockReferenceKey: result.nextBlock, message: result.message },

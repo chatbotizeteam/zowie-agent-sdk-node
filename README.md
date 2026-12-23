@@ -614,6 +614,26 @@ return {
 };
 ```
 
+On voice, two optional fields make the caller's reply a data-gathering turn, as in a Data Gatherer or Options block: the voice
+agent then uses the number's data-gathering segmentation timeout and accepts DTMF within the turn, if the number has it on.
+Without them the reply is a plain turn.
+
+- `gatherProfile`: set it when the message asks the caller to confirm something or to dictate data (a date, an amount, a name).
+  The reply is a data-gathering turn recognized with that ASR profile. `VOICE_SPECIALIST` is the one available on every Zowie voice call.
+- `gather: true`: a data-gathering turn on the base ASR, without a profile. Not needed with `gatherProfile`.
+
+Both cover this one reply only, so every such question, a repeated one too, needs them. Other channels ignore them.
+
+```typescript
+import { VOICE_SPECIALIST } from "@zowieteam/zowie-agent-sdk";
+
+return {
+  type: "continue",
+  message: "Czy rozmawiam z Panem Janem Kowalskim?",
+  gatherProfile: VOICE_SPECIALIST,
+};
+```
+
 #### Transfer to Block Response
 
 Transfer the conversation to another process block.

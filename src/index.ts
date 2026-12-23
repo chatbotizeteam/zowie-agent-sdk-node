@@ -25,6 +25,7 @@ export type {
   TransferToBlockResponse,
   VertexAIConfig,
 } from "./domain.js";
+export { VOICE_SPECIALIST } from "./domain.js";
 // HTTP client options
 export type { HTTPRequestOptions } from "./http.js";
 // Protocol types (for user code)
